@@ -538,6 +538,8 @@ function displayImage(image, prepend = false) {
     figure.dataset.uploadedAt = String(getImageTimestamp(image));
 
     const img = document.createElement("img");
+    img.loading = "lazy";
+    img.decoding = "async";
     img.src = image.url;
     img.alt = image.filename;
 

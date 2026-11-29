@@ -571,6 +571,7 @@ body {
 
 .navModalButton.next {
     right: calc(min(300px, 28vw) + 24px);
+    top: calc(50% + 20px);
 }
 
 @media (max-width: 600px) {
@@ -636,6 +637,7 @@ body {
 
     .navModalButton.next {
         right: 8px;
+        top: calc(54px + 39dvh);
     }
 }
 
@@ -659,6 +661,11 @@ body {
     color: #ffffff;
     text-decoration: none;
     border: 3px solid #222222;
+}
+
+.noticeRow .termsButton {
+    border: 5px solid #222222;
+    border-radius: 0;
 }
 
 .imageSortControls {
