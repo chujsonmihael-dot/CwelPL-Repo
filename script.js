@@ -27,6 +27,9 @@ const imageSortButtons = Array.from(
     imageSortControls.querySelectorAll(".imageSortOption")
 );
 const refreshImagesButton = document.getElementById("refreshImagesButton");
+const imageSearchForm = document.getElementById("imageSearchForm");
+const imageSearchInput = document.getElementById("imageSearchInput");
+const imageSearchStatus = document.getElementById("imageSearchStatus");
 let activeImageFigure = null;
 let activeImageIndex = -1;
 let activeImage = null;
@@ -42,6 +45,32 @@ let imageSortMode = "latest";
 
 function getGalleryImages() {
     return Array.from(document.querySelectorAll(".imageItem"));
+}
+
+function getVisibleGalleryImages() {
+    return getGalleryImages().filter((figure) => !figure.hidden);
+}
+
+function applyImageSearch() {
+    const query = imageSearchInput.value.trim().toLocaleLowerCase();
+    const images = getGalleryImages();
+    let matchingCount = 0;
+
+    images.forEach((figure) => {
+        const filename = figure.querySelector("figcaption").textContent;
+        const matches = filename.toLocaleLowerCase().includes(query);
+        figure.hidden = !matches;
+        if (matches) {
+            matchingCount += 1;
+        }
+    });
+
+    imageSearchStatus.textContent = query
+        ? `${matchingCount} of ${images.length} images match.`
+        : "";
+    if (activeImageFigure && !activeImageFigure.hidden) {
+        activeImageIndex = getVisibleGalleryImages().indexOf(activeImageFigure);
+    }
 }
 
 function updateImageCount(count) {
@@ -72,7 +101,7 @@ function sortGalleryImages() {
     const gallery = document.getElementById("Images");
     images.forEach((image) => gallery.appendChild(image));
     if (activeImageFigure) {
-        activeImageIndex = images.indexOf(activeImageFigure);
+        activeImageIndex = getVisibleGalleryImages().indexOf(activeImageFigure);
     }
 }
 
@@ -89,7 +118,7 @@ function setImageSortMode(mode) {
 }
 
 function showImageAtIndex(index) {
-    const galleryFigures = getGalleryImages();
+    const galleryFigures = getVisibleGalleryImages();
     if (!galleryFigures.length) {
         return;
     }
@@ -125,7 +154,7 @@ function getImageTimestamp(image) {
 
 function openImageModal(image, figure) {
     activeImageFigure = figure;
-    activeImageIndex = getGalleryImages().indexOf(figure);
+    activeImageIndex = getVisibleGalleryImages().indexOf(figure);
     activeImage = image;
 
     unregisterLikeControlsWithin(imageModalActions);
@@ -651,6 +680,7 @@ async function loadUploadedImages() {
 
         updateImageCount(images.length);
         images.forEach((image) => displayImage(image));
+        applyImageSearch();
         likesLoadPromise = loadLikesForImages(images);
         await likesLoadPromise;
         sortGalleryImages();
@@ -692,6 +722,7 @@ async function refreshUploadedImages() {
             existingIds.add(image.storage_id);
         });
 
+        applyImageSearch();
         likesLoadPromise = loadLikesForImages(result.images);
         await likesLoadPromise;
         sortGalleryImages();
@@ -742,6 +773,7 @@ async function uploadImage() {
         }
 
         displayImage(result, true);
+        applyImageSearch();
         updateImageCount(availableImageCount + 1);
         likesLoadPromise = loadLikesForImages([result]);
         await likesLoadPromise;
@@ -782,6 +814,10 @@ reportImageButton.addEventListener("click", openReportDialog);
 refreshImagesButton.addEventListener("click", refreshUploadedImages);
 imageSortButtons.forEach((button) => {
     button.addEventListener("click", () => setImageSortMode(button.dataset.sortMode));
+});
+imageSearchForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyImageSearch();
 });
 commentContent.addEventListener("input", () => {
     commentLength.textContent = `${commentContent.value.length}/150`;

@@ -116,6 +116,57 @@ body {
     font-size: 13px;
 }
 
+.galleryTools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex: 0 1 271px;
+    max-width: 100%;
+}
+
+.imageSearchForm {
+    display: flex;
+    gap: 4px;
+    width: 100%;
+}
+
+.imageSearchForm input,
+.imageSearchForm button {
+    min-width: 0;
+    box-sizing: border-box;
+    border: 2px solid #222222;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font: inherit;
+}
+
+.imageSearchForm input {
+    flex: 1 1 auto;
+}
+
+.imageSearchForm button {
+    flex: 0 0 auto;
+    background: #e5e5e5;
+    color: #000000;
+    cursor: pointer;
+}
+
+.imageSearchForm button:hover,
+.imageSearchForm button:focus-visible {
+    background: #f2f2f2;
+}
+
+.imageSearchStatus {
+    margin: 0;
+    font-size: 12px;
+    text-align: right;
+}
+
+.imageSearchStatus:empty {
+    display: none;
+}
+
 #uploadSection {
     display: grid;
     grid-template-columns: auto minmax(100px, 1fr) auto;
