@@ -27,7 +27,6 @@ const imageSortButtons = Array.from(
     imageSortControls.querySelectorAll(".imageSortOption")
 );
 const refreshImagesButton = document.getElementById("refreshImagesButton");
-const imageSearchForm = document.getElementById("imageSearchForm");
 const imageSearchInput = document.getElementById("imageSearchInput");
 const imageSearchStatus = document.getElementById("imageSearchStatus");
 let activeImageFigure = null;
@@ -815,10 +814,7 @@ refreshImagesButton.addEventListener("click", refreshUploadedImages);
 imageSortButtons.forEach((button) => {
     button.addEventListener("click", () => setImageSortMode(button.dataset.sortMode));
 });
-imageSearchForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    applyImageSearch();
-});
+imageSearchInput.addEventListener("input", applyImageSearch);
 commentContent.addEventListener("input", () => {
     commentLength.textContent = `${commentContent.value.length}/150`;
 });
