@@ -28,7 +28,6 @@ const imageSortButtons = Array.from(
 );
 const refreshImagesButton = document.getElementById("refreshImagesButton");
 const imageSearchInput = document.getElementById("imageSearchInput");
-const imageSearchStatus = document.getElementById("imageSearchStatus");
 let activeImageFigure = null;
 let activeImageIndex = -1;
 let activeImage = null;
@@ -53,20 +52,13 @@ function getVisibleGalleryImages() {
 function applyImageSearch() {
     const query = imageSearchInput.value.trim().toLocaleLowerCase();
     const images = getGalleryImages();
-    let matchingCount = 0;
 
     images.forEach((figure) => {
         const filename = figure.querySelector("figcaption").textContent;
         const matches = filename.toLocaleLowerCase().includes(query);
         figure.hidden = !matches;
-        if (matches) {
-            matchingCount += 1;
-        }
     });
 
-    imageSearchStatus.textContent = query
-        ? `${matchingCount} of ${images.length} images match.`
-        : "";
     if (activeImageFigure && !activeImageFigure.hidden) {
         activeImageIndex = getVisibleGalleryImages().indexOf(activeImageFigure);
     }

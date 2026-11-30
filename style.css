@@ -140,16 +140,6 @@ body {
     flex: 1 1 auto;
 }
 
-.imageSearchStatus {
-    margin: 0;
-    font-size: 12px;
-    text-align: right;
-}
-
-.imageSearchStatus:empty {
-    display: none;
-}
-
 #uploadSection {
     display: grid;
     grid-template-columns: auto minmax(100px, 1fr) auto;
