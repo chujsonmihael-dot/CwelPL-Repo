@@ -50,6 +50,23 @@ class ReportRouteTests(unittest.TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertIn(b'id="contentNotice"', response.data)
+        response.close()
+
+    def test_pages_and_assets_serve_from_their_new_directories(self):
+        requests = {
+            "/admin": b'/scripts/admin.js',
+            "/terms.html": b'/css/style.css',
+            "/css/style.css": b".imageItem",
+            "/scripts/script.js": b"loadUploadedImages",
+            "/scripts/admin.js": b"loadAdminImages",
+        }
+
+        for path, expected_content in requests.items():
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertIn(expected_content, response.data)
+                response.close()
 
     def test_upload_accepts_repeated_custom_image_names(self):
         png_data = b"\x89PNG\r\n\x1a\n" + b"test"

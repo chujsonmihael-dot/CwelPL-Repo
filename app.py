@@ -18,6 +18,9 @@ from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.utils import secure_filename
 
 BASE_DIR = Path(__file__).resolve().parent
+HTML_DIR = BASE_DIR / "html"
+CSS_DIR = BASE_DIR / "css"
+SCRIPT_DIR = BASE_DIR / "scripts"
 load_dotenv(BASE_DIR / ".env")
 
 app = Flask(__name__)
@@ -57,7 +60,7 @@ def get_display_filename(storage_filename):
 
 @app.get("/index.html")
 def index():
-    return send_from_directory(BASE_DIR, "index.html")
+    return send_from_directory(HTML_DIR, "index.html")
 
 
 @app.get("/")
@@ -69,27 +72,27 @@ def root():
 
 @app.get("/terms.html")
 def terms():
-    return send_from_directory(BASE_DIR, "terms.html")
+    return send_from_directory(HTML_DIR, "terms.html")
 
 
 @app.get("/admin")
 def admin():
-    return send_from_directory(BASE_DIR, "admin.html")
+    return send_from_directory(HTML_DIR, "admin.html")
 
 
-@app.get("/style.css")
+@app.get("/css/style.css")
 def stylesheet():
-    return send_from_directory(BASE_DIR, "style.css")
+    return send_from_directory(CSS_DIR, "style.css")
 
 
-@app.get("/script.js")
+@app.get("/scripts/script.js")
 def script():
-    return send_from_directory(BASE_DIR, "script.js")
+    return send_from_directory(SCRIPT_DIR, "script.js")
 
 
-@app.get("/admin.js")
+@app.get("/scripts/admin.js")
 def admin_script():
-    return send_from_directory(BASE_DIR, "admin.js")
+    return send_from_directory(SCRIPT_DIR, "admin.js")
 
 
 @app.get("/Icons/<path:filename>")
