@@ -146,11 +146,13 @@ body {
 
 #uploadSection {
     display: grid;
-    grid-template-columns: auto minmax(100px, 1fr) auto;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: 40px 40px 14px;
     align-items: center;
     gap: 8px;
-    width: fit-content;
+    flex: 0 0 420px;
+    width: 420px;
+    height: 136px;
     max-width: min(100%, 420px);
     box-sizing: border-box;
     background-color: #4a4a4a;
@@ -181,6 +183,16 @@ body {
     cursor: pointer;
 }
 
+.uploadControl {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#uploadButton {
+    grid-column: 1;
+    grid-row: 2;
+}
+
 .uploadControl:hover,
 #uploadButton:not(:disabled):hover {
     background-color: #f2f2f2;
@@ -193,16 +205,20 @@ body {
 }
 
 #selectedFileName {
-    min-width: 0;
+    position: absolute;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
-    text-align: center;
-    text-overflow: ellipsis;
+    clip-path: inset(50%);
     white-space: nowrap;
 }
 
 #uploadImageName {
+    grid-column: 2;
+    grid-row: 1;
     min-width: 0;
     width: 100%;
+    height: 100%;
     box-sizing: border-box;
     border: 2px solid #222222;
     border-radius: 8px;
@@ -223,13 +239,17 @@ body {
 }
 
 #uploadStatus {
+    display: flex;
+    grid-column: 2;
+    grid-row: 2;
+    align-items: center;
+    min-width: 0;
     margin: 0;
-    grid-column: 1 / -1;
-    text-align: center;
+    text-align: left;
     font-size: 12px;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
 }
 
 #uploadStatus:empty {
@@ -238,7 +258,9 @@ body {
 
 @media (max-width: 420px) {
     #uploadSection {
-        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: 40px 40px 14px;
+        height: 124px;
         gap: 4px;
         padding: 8px;
     }
