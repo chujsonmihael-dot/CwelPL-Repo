@@ -131,8 +131,11 @@ function showImageAtIndex(index) {
 
 function getImageTimestamp(image) {
     const value = image.uploaded_at ?? image.created_at ?? image.created ?? image.uploadedAt ?? image.createdAt ?? 0;
-    if (typeof value === "number" && Number.isFinite(value)) {
-        return value;
+    const numericValue = Number(value);
+    if (Number.isFinite(numericValue)) {
+        return Math.abs(numericValue) < 1e12
+            ? numericValue * 1000
+            : numericValue;
     }
 
     if (typeof value === "string" && value.trim() !== "") {
@@ -782,8 +785,12 @@ async function uploadImage() {
 
 document.getElementById("input").addEventListener("change", (event) => {
     const input = event.currentTarget;
-    document.getElementById("selectedFileName").textContent =
-        input.files[0]?.name || "No file chosen";
+    const selectedFile = input.files[0];
+    const statusText = selectedFile
+        ? `${selectedFile.name} selected.`
+        : "No file selected.";
+    document.getElementById("selectedFileName").textContent = statusText;
+    document.getElementById("uploadStatus").textContent = statusText;
 });
 
 siteTitleImage.addEventListener("click", (event) => {
