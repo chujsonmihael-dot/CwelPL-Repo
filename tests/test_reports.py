@@ -46,6 +46,7 @@ class ReportRouteTests(unittest.TestCase):
         self.assertEqual(response.headers["Cache-Control"], "no-store")
 
     def test_index_html_serves_the_main_page(self):
+        self.assertTrue((project.BASE_DIR / "index.html").is_file())
         response = self.client.get("/index.html")
 
         self.assertEqual(response.status_code, 200)
