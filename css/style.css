@@ -722,6 +722,8 @@ body {
     display: flex;
     align-items: stretch;
     flex: 0 0 auto;
+    width: 100%;
+    box-sizing: border-box;
     overflow: hidden;
     border: 3px solid #222222;
     border-radius: var(--panel-radius);
